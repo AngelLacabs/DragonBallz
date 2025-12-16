@@ -1,0 +1,397 @@
+:root {
+    --primary-color: #FF6B00;
+    --secondary-color: #0057B8;
+    --dark-color: #0A0A14;
+    --light-color: #F5F5F5;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #0A0A14 0%, #1A1A2E 100%);
+    color: var(--light-color);
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+/* Glassmorphism Effects */
+.glass-nav {
+    background: rgba(10, 10, 20, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.glass-card {
+    /* Yellow glassmorphism cards */
+    background: rgba(255, 215, 0, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    background: rgba(255, 215, 0, 0.2);
+    /* stronger yellow glow */
+    border-color: rgba(255, 215, 0, 0.7);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-btn {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    color: var(--light-color);
+    border-radius: 50px;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+}
+
+.glass-btn:hover {
+    background: rgba(255, 107, 0, 0.2);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.glass-input {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border) !important;
+    color: var(--light-color) !important;
+    border-radius: 50px !important;
+}
+
+.glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.glass-modal {
+    /* Glassmorphism modal */
+    background: rgba(10, 10, 20, 0.75);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    border-radius: 18px;
+    color: var(--light-color);
+}
+
+/* Ensure all modal text uses light color (override Bootstrap muted text) */
+.glass-modal h1,
+.glass-modal h2,
+.glass-modal h3,
+.glass-modal h4,
+.glass-modal h5,
+.glass-modal h6,
+.glass-modal p,
+.glass-modal span,
+.glass-modal li,
+.glass-modal .text-muted {
+    color: var(--light-color) !important;
+}
+
+/* Typography */
+.dbz-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(255, 107, 0, 0.5);
+    letter-spacing: 1px;
+}
+
+.page-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(255, 107, 0, 0.3);
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 500;
+    color: var(--light-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* Navigation */
+.nav-link {
+    color: var(--light-color) !important;
+    font-weight: 500;
+    padding: 10px 20px !important;
+    border-radius: 50px;
+    margin: 0 5px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255, 107, 0, 0.2);
+    color: var(--primary-color) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--glass-border);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Page Transitions */
+.page {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Carousel */
+.carousel {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--glass-shadow);
+}
+
+.carousel-image {
+    height: 500px;
+    background-size: cover;
+    background-position: center;
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    border-radius: 10px;
+    padding: 20px;
+    left: 10%;
+    right: 10%;
+    bottom: 20px;
+}
+
+.carousel-indicators button {
+    width: 12px !important;
+    height: 12px !important;
+    border-radius: 50%;
+    background-color: var(--light-color) !important;
+}
+
+.carousel-indicators button.active {
+    background-color: var(--primary-color) !important;
+}
+
+/* Home hero background (uses a.jpg) */
+.home-hero {
+    position: relative;
+    min-height: calc(100vh - 80px);
+    background-image: url('images/a.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-hero-overlay {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.6),
+            rgba(0, 0, 0, 0.9));
+    display: flex;
+    align-items: center;
+}
+
+/* Featured Cards */
+.featured-card {
+    height: 100%;
+}
+
+.featured-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Featured card text should be light */
+.featured-card h4,
+.featured-card p,
+.featured-card .text-muted {
+    color: var(--light-color) !important;
+}
+
+/* Character Cards */
+.character-card {
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.character-image {
+    width: 100%;
+    /* Keep all of the character visible while filling the card width */
+    aspect-ratio: 3 / 4;
+    background-size: contain;
+    background-position: top center;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid var(--glass-border);
+    background-color: #111320;
+}
+
+.character-name {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0px;
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.page-item {
+    margin: 5;
+}
+
+.page-link {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--light-color);
+    border-radius: 50% !important;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    margin: 5px;
+}
+
+.page-link:hover,
+.page-item.active .page-link {
+    background: rgba(255, 107, 0, 0.2);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* Modal */
+.modal-image {
+    width: 100%;
+    max-height: 350px;
+    aspect-ratio: 3 / 4;
+    background-size: contain;
+    background-position: center top;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    background-color: #111320;
+}
+
+.transformations-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.transformation-badge {
+    background: rgba(255, 107, 0, 0.2);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* About Page */
+.about-icon {
+    font-size: 4rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+
+    .carousel-image {
+        height: 300px;
+    }
+
+    .character-image {
+        height: 200px;
+    }
+
+    .modal-image {
+        max-height: 250px;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-title {
+        font-size: 1.8rem;
+    }
+
+    .carousel-image {
+        height: 250px;
+    }
+
+    .featured-image {
+        height: 150px;
+    }
+}
