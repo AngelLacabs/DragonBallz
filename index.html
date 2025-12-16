@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dragon Ball Characters</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <style>
+    #topLoader {
+      background: transparent;
+    }
+  </style>
+</head>
+
+<body class="bg-dark text-light">
+
+  <!-- TOP LOADING BAR -->
+  <div id="topLoader" class="progress fixed-top" style="height:3px; z-index:2000;">
+    <div
+      class="progress-bar progress-bar-striped progress-bar-animated bg-warning"
+      style="width:0%">
+    </div>
+  </div>
+
+  <div class="container py-5">
+
+    <!-- HEADER -->
+    <div class="row mb-4">
+      <div class="col text-center">
+        <h1 class="fw-bold">🐉 Dragon Ball Character Gallery</h1>
+        <p class="text-secondary">by NGL</p>
+      </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div id="gallery" class="row g-4"></div>
+
+    <!-- LOAD MORE -->
+    <div class="row mt-4">
+      <div class="col text-center">
+        <button id="loadMore" class="btn btn-outline-light px-4">
+          Load More
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAIN JS -->
+  <script src="main.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+</body>
+</html>
